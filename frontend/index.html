@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zombie &amp; Orphan Process Simulator</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Zombie &amp; Orphan Process Simulator</h1><span id="conn">Connecting</span><button id="reset">Reset all</button></header>
+<main>
+<section class="stats" id="stats" aria-live="polite"></section>
+<p id="error" role="alert"></p>
+<section class="lanes">
+<article data-mode="zombie"><h2>Zombie process</h2><p class="explain"></p><svg viewBox="0 0 360 330" role="img" aria-label="Zombie process tree"></svg>
+<div class="controls"><button data-a="start">Create parent</button><button data-a="create-child">Create child</button><button data-a="terminate-child">Terminate child</button><button data-a="reap">Call wait()</button></div></article>
+<article data-mode="orphan"><h2>Orphan process</h2><p class="explain"></p><svg viewBox="0 0 360 330" role="img" aria-label="Orphan process tree"></svg>
+<div class="controls"><button data-a="start">Create parent</button><button data-a="create-child">Create child</button><button data-a="terminate-parent">Terminate parent</button><button data-a="terminate-child">Terminate child</button></div></article>
+</section>
+<section class="card"><h2>Compare</h2><table><tr><th>Feature<th>Zombie<th>Orphan<tr><td>Parent<td>Usually running<td>Terminated<tr><td>Child<td>Terminated<td>Running<tr><td>Process table entry<td>Stays until reaped<td>Stays while running<tr><td>Cause<td>Exit status not collected<td>Parent exits first<tr><td>Resolution<td>wait() / waitpid()<td>Reparenting</table></section>
+<section class="card"><h2>Live processes (read from /proc)</h2><table><thead><tr><th>PID<th>PPID<th>Name<th>State<th>Type</tr></thead><tbody id="rows"></tbody></table></section>
+<section class="term" id="term" aria-live="polite"></section>
+</main><script src="app.js"></script></body></html>

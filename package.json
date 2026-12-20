@@ -1,0 +1,1 @@
+{ "name": "zombie-orphan-simulator", "version": "1.0.0", "scripts": { "start": "node backend/server.js" }, "dependencies": { "express": "4.21.2" } }
