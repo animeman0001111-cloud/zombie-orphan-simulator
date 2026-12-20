@@ -75,7 +75,7 @@ function start(mode) {
 
 const allowed = { zombie: ['create-child', 'terminate-child', 'reap'], orphan: ['create-child', 'terminate-parent', 'terminate-child'] };
 const app = express();
-app.use((req, res, next) => /^(localhost|127\.0\.0\.1):/.test(req.headers.host) ? next() : res.sendStatus(403));
+app.use((req, res, next) => (process.env.PORT || /^(localhost|127\.0\.0\.1):/.test(req.headers.host)) ? next() : res.sendStatus(403));
 app.use(express.static(path.join(__dirname, '..', 'frontend')));
 app.post('/api/simulation/reset', (req, res) => { reset(); log('INFO', 'Simulations reset'); res.json({ ok: true }); });
 app.post('/api/simulation/:mode/:action', (req, res) => {
